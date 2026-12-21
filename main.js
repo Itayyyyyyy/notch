@@ -22,12 +22,33 @@ if (Object.values(CONFIG.plans).some(p => p.buyUrl.includes("gumroad.com"))) doc
 document.querySelectorAll("[data-mail]").forEach(e => { e.href = "mailto:" + CONFIG.supportEmail; if (e.classList.contains("mail")) e.textContent = CONFIG.supportEmail; });
 document.title = CONFIG.name + " for Mac";
 
-// Count one visit: not reloads, not moving between our own pages, not local testing.
-if (location.hostname === "getnotch.pages.dev" && !document.referrer.startsWith(location.origin) && performance.getEntriesByType("navigation")[0]?.type === "navigate")
-  fetch("/api/stats", { method: "POST" }).catch(() => {});
-document.querySelectorAll("a[download]").forEach(e => e.addEventListener("click", () => {
-  if (location.hostname === "getnotch.pages.dev") fetch("/api/stats?download", { method: "POST", keepalive: true }).catch(() => {});
-}));
+// Count engaged visits, not page loads. Always use ?notrack=1 for QA.
+(() => {
+  if (location.hostname !== "getnotch.pages.dev") return;
+  const optOutKey = "notch:no-analytics";
+  const countedKey = "notch:counted-engaged-v1";
+  const read = key => { try { return sessionStorage.getItem(key); } catch { return null; } };
+  const save = key => { try { sessionStorage.setItem(key, "1"); } catch {} };
+  const testVisit = new URLSearchParams(location.search).get("notrack") === "1";
+  if (testVisit) save(optOutKey);
+  if (testVisit || read(optOutKey) || navigator.webdriver || navigator.globalPrivacyControl) return;
+  let counted = Boolean(read(countedKey));
+  const send = kind => fetch("/api/stats?event=" + kind, {
+    method: "POST", keepalive: true, headers: { "X-Notch-Stats": "engaged-v1" }
+  }).catch(() => {});
+  const events = ["pointerdown", "touchstart", "wheel", "keydown", "click"];
+  const visit = event => {
+    if (counted || !event.isTrusted || document.visibilityState !== "visible") return;
+    counted = true;
+    save(countedKey);
+    for (const type of events) document.removeEventListener(type, visit, true);
+    send("visit");
+  };
+  if (!counted) for (const type of events) document.addEventListener(type, visit, { capture: true, passive: true });
+  document.querySelectorAll("a[download]").forEach(link => link.addEventListener("click", event => {
+    if (event.isTrusted && document.visibilityState === "visible") send("download");
+  }));
+})();
 
 // Icons drawn as SVG so they stay crisp at any scale.
 const ICON = {

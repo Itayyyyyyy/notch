@@ -16,3 +16,7 @@ Static site, no build step. Open `index.html` through any static server.
 ## Once Notch is notarized
 
 The zip is self-signed, so macOS blocks it the first time. When a notarized build (Apple Developer ID) replaces it, delete both `<details class="first-open">` notes in `index.html` (marked `first-open: remove once the zip is notarized`), the `.first-open` CSS block in `style.css`, and the FAQ entry "macOS says it can’t verify the developer".
+
+## Testing the website
+
+Open the live site with `?notrack=1` for manual or automated QA. The opt-out stays in the same tab. The stats API separates the old page-load total from the new engaged-visit total. An engaged visit is not a verified unique human.
