@@ -6,7 +6,7 @@ const CONFIG = {
     once: { price: "$5", buyUrl: "" },        // TODO: Lemon Squeezy checkout link (https://….lemonsqueezy.com/buy/…), this version only
     updates: { price: "$14.99", buyUrl: "" }, // TODO: Lemon Squeezy checkout link, with all future updates
   },
-  supportEmail: "support@example.com", // TODO: your support address
+  supportEmail: "itay56731@gmail.com", 
 };
 
 document.documentElement.classList.add("js");
