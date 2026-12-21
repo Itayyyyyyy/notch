@@ -3,7 +3,7 @@
 Static site, no build step. Open `index.html` through any static server.
 
 - Name, prices, checkout links and support email: `CONFIG` at the top of `main.js`.
-- Legal templates: `privacy.html`, `terms.html`, `refund.html` (fill in the [brackets]).
+- Customer policies: `privacy.html`, `terms.html`, `refund.html`. Recheck against actual data flows and product terms when either changes.
 - Live at https://getnotch.pages.dev/ (Cloudflare Pages, deploy: `npx wrangler@3 pages deploy <folder with only the site files> --project-name getnotch --branch main (wrangler 4 fails on this account)`; the old GitHub Pages copy forwards there). On a custom domain, change the addresses in `index.html`, `robots.txt`, `sitemap.xml` and `version.json`.
 
 ## Releasing an update
