@@ -255,3 +255,10 @@ details a, .legal a { color: #2997ff; }
 @media (max-width: 734px) { .plans { grid-template-columns: 1fr; } .plan.best { order: -1; } }
 .pill-btn.soon { opacity: .55; pointer-events: none; }
 .buy .trial { margin-top: 26px; }
+/* First-open note next to downloads (remove with the notarized build) */
+.first-open { margin: 14px auto 0; max-width: 420px; font-size: 13px; color: var(--grey); text-align: center; }
+.first-open summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.first-open summary::-webkit-details-marker { display: none; }
+.first-open summary::after { content: "›"; transition: transform .2s; }
+.first-open[open] summary::after { transform: rotate(90deg); }
+.first-open p { margin-top: 2px; line-height: 1.45; }

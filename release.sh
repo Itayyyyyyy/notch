@@ -28,8 +28,5 @@ import json, sys
 v, notes = sys.argv[1], sys.argv[2]
 json.dump({"version": v, "notes": notes, "url": f"https://getnotch.pages.dev/download/Notch-{v}.zip", "upgradeURL": "https://getnotch.pages.dev/#pricing"}, open("version.json", "w"))
 PY
-git add -A && git commit -qm "Release $V" && git -c credential.helper= -c credential.helper='!gh auth git-credential' push -q
-D=$(mktemp -d); git ls-files | grep -vE '^(README.md|\.gitignore|release.sh)$' | rsync -a --files-from=- . "$D/"
-(cd "$D" && CI=true npx --yes wrangler@3 pages deploy . --project-name getnotch --branch main --commit-dirty=true)
-rm -rf "$D"
+git add -A && git commit -qm "Release $V" && ./deploy.sh
 echo "Released $V: https://getnotch.pages.dev/download/Notch.zip"

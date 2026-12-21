@@ -11,4 +11,8 @@ Static site, no build step. Open `index.html` through any static server.
 1. In `~/Notch`, raise the version in `Info.plist`, then run `./build.sh --release` (never `--personal`). This makes `dist/Notch-<version>.zip`.
 2. Here, run `./release.sh "One or two lines about what changed"`.
 
-`release.sh` refuses the zip unless its version matches, it is signed with "Notch Dev", and it has no personal Stats code or channel names. Then it copies the zip to `download/` (the Download buttons always use `download/Notch.zip`), updates `version.json`, pushes to GitHub and deploys to getnotch.pages.dev. Apps that are already installed see the new version within 24 hours. `./release.sh --check` only runs the checks.
+`release.sh` refuses the zip unless its version matches, it is signed with "Notch Dev", and it has no personal Stats code or channel names. Then it copies the zip to `download/` (the Download buttons always use `download/Notch.zip`), updates `version.json`, pushes to GitHub and deploys to getnotch.pages.dev (`./deploy.sh` does just the push and deploy, for site-only changes). Apps that are already installed see the new version within 24 hours. `./release.sh --check` only runs the checks.
+
+## Once Notch is notarized
+
+The zip is self-signed, so macOS blocks it the first time. When a notarized build (Apple Developer ID) replaces it, delete both `<details class="first-open">` notes in `index.html` (marked `first-open: remove once the zip is notarized`), the `.first-open` CSS block in `style.css`, and the FAQ entry "macOS says it can’t verify the developer".
