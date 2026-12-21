@@ -8,15 +8,7 @@ Static site, no build step. Open `index.html` through any static server.
 
 ## Releasing an update
 
-The app reads `https://<your domain>/version.json` at launch and every 24 hours (the address is `updateFeedURL` in `~/Notch/Sources/Update.swift`, still a placeholder).
+1. In `~/Notch`, raise the version in `Info.plist`, then run `./build.sh --release` (never `--personal`). This makes `dist/Notch-<version>.zip`.
+2. Here, run `./release.sh "One or two lines about what changed"`.
 
-1. Build Notch.app with `CFBundleShortVersionString` set to the new version (e.g. `1.1`), signed with the same "Notch Dev" certificate as before.
-2. Zip it: `ditto -c -k --keepParent Notch.app Notch-1.1.zip`, upload it, and copy its https link.
-3. Edit `version.json`:
-   - `version`: the new number, exactly the same as the app's `CFBundleShortVersionString`
-   - `notes`: one or two short lines about what changed
-   - `url`: the https link to the .zip
-   - `upgradeURL` (optional): the page where $5 buyers can upgrade to Notch + Updates
-4. Add the release to the Updates section in `index.html`, then publish the site.
-
-The app downloads, checks the signature and installs the update itself, and refuses anything that doesn't match. Keep the JSON valid, with double quotes and no trailing comma.
+`release.sh` refuses the zip unless its version matches, it is signed with "Notch Dev", and it has no personal Stats code or channel names. Then it copies the zip to `download/` (the Download buttons always use `download/Notch.zip`), updates `version.json`, pushes to GitHub and deploys to getnotch.pages.dev. Apps that are already installed see the new version within 24 hours. `./release.sh --check` only runs the checks.

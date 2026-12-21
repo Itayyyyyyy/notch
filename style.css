@@ -254,3 +254,4 @@ details a, .legal a { color: #2997ff; }
 .buy .req { max-width: 620px; margin: 26px auto 0; }
 @media (max-width: 734px) { .plans { grid-template-columns: 1fr; } .plan.best { order: -1; } }
 .pill-btn.soon { opacity: .55; pointer-events: none; }
+.buy .trial { margin-top: 26px; }
