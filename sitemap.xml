@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- If you move to your own domain, change these addresses. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://itayyyyyyy.github.io/notch/</loc></url>
-  <url><loc>https://itayyyyyyy.github.io/notch/privacy.html</loc></url>
-  <url><loc>https://itayyyyyyy.github.io/notch/terms.html</loc></url>
-  <url><loc>https://itayyyyyyy.github.io/notch/refund.html</loc></url>
+  <url><loc>https://getnotch.pages.dev/</loc></url>
+  <url><loc>https://getnotch.pages.dev/privacy.html</loc></url>
+  <url><loc>https://getnotch.pages.dev/terms.html</loc></url>
+  <url><loc>https://getnotch.pages.dev/refund.html</loc></url>
 </urlset>
