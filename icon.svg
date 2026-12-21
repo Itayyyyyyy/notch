@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Notch app icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f5c"/><stop offset="1" stop-color="#8a7385"/></linearGradient>
+    <linearGradient id="art" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc21a"/><stop offset="1" stop-color="#ff4d5e"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-opacity=".45"/></filter>
+    <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <clipPath id="c"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+  <g clip-path="url(#c)">
+    <path filter="url(#sh)" d="M200 100 Q248 100 248 148 V330 Q248 430 348 430 H676 Q776 430 776 330 V148 Q776 100 824 100 Z" fill="#000"/>
+    <rect x="300" y="200" width="150" height="150" rx="40" fill="url(#art)" opacity=".55" filter="url(#glow)"/>
+    <rect x="300" y="200" width="150" height="150" rx="40" fill="url(#art)"/>
+    <g fill="#ff8a1f"><rect x="590" y="245" width="26" height="60" rx="13"/><rect x="636" y="222" width="26" height="106" rx="13"/><rect x="682" y="200" width="26" height="150" rx="13"/></g>
+  </g>
+</svg>

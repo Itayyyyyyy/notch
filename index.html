@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notch for Mac</title>
+<meta name="description" content="Your music and Claude, right in your Mac's notch. A small native app for macOS.">
+<link rel="canonical" href="https://itayyyyyyy.github.io/notch/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Notch for Mac">
+<meta property="og:description" content="Your music and Claude, right in your Mac's notch.">
+<meta property="og:url" content="https://itayyyyyyy.github.io/notch/">
+<meta property="og:image" content="https://itayyyyyyy.github.io/notch/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://itayyyyyyy.github.io/notch/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top"><img src="logo.svg" alt="" width="22" height="22"><span data-name>Notch</span></a>
+  <nav>
+    <a href="#music">Music</a><a href="#claude">Claude</a><a href="#updates">Updates</a><a href="#faq">FAQ</a>
+    <a class="pill-btn small" href="#buy">Buy</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="hero"><div class="wrap">
+  <div class="screen" aria-hidden="true">
+    <div class="wall"></div>
+    <div class="island play" id="hero-island" data-state="open" data-tab="home">
+      <div class="i-live"><span class="art sm"></span><span class="bars"><i></i><i></i><i></i><i></i></span></div>
+      <div class="i-open">
+        <div class="tabs"><button type="button" class="on" data-tab="home" aria-label="Home">⌂</button><button type="button" data-tab="claude" aria-label="Claude">✦</button></div>
+        <div class="pane home">
+          <div class="row">
+            <span class="art lg"></span>
+            <div class="meta"><strong class="t">Midnight Drive</strong><span class="a">Neon Coast</span></div>
+            <span class="bars"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="prog"><span class="pos">1:23</span><div class="track" role="slider" tabindex="0" aria-label="Song position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38"><i></i></div><span class="rem">-2:11</span></div>
+          <div class="ctrl"><button type="button" class="prev" aria-label="Previous track">◀◀</button><button type="button" class="pp" aria-label="Pause">❚❚</button><button type="button" class="next" aria-label="Next track">▶▶</button></div>
+        </div>
+        <form class="pane claude ask-form">
+          <div class="ask"><span class="claude-c">✦</span><input type="text" maxlength="60" aria-label="Ask Claude" placeholder="Try it: ask Claude anything…"><button type="submit" class="send" aria-label="Send">↑</button></div>
+          <ul class="steps"></ul>
+        </form>
+      </div>
+    </div>
+    <svg class="cursor" id="hero-cursor" viewBox="0 0 24 24"><path d="M5 2v18l5-5 3.5 7 3-1.5L13 13.5h7z" fill="#000" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="hero-copy">
+    <h1><span data-name>Notch</span></h1>
+    <p class="lead">Your notch, finally useful.</p>
+    <p class="sub">Your music and Claude, right under the camera. There when you need it, out of the way when you don’t.</p>
+    <div class="ctas">
+      <a class="pill-btn" href="#buy">Buy from <span data-price="once">$5</span></a>
+      <a class="link" href="#music">Learn more ›</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- Music -->
+<section class="feature" id="music"><div class="wrap">
+  <div class="copy reveal">
+    <p class="eyebrow">Music</p>
+    <h2>Now playing,<br>in your notch.</h2>
+    <p>Album art on one side, a live equalizer on the other. Hover to open the full player with progress and controls. Works with Apple&nbsp;Music and Spotify.</p>
+  </div>
+  <div class="stage reveal">
+    <div class="island play" id="music-island" data-state="live" data-tab="home">
+      <div class="i-live"><span class="art sm"></span><span class="bars"><i></i><i></i><i></i><i></i></span></div>
+      <div class="i-open">
+        <div class="tabs"><button type="button" class="on" data-tab="home" aria-label="Home">⌂</button><button type="button" data-tab="claude" aria-label="Claude">✦</button></div>
+        <div class="pane home">
+          <div class="row">
+            <span class="art lg"></span>
+            <div class="meta"><strong class="t">Midnight Drive</strong><span class="a">Neon Coast</span></div>
+            <span class="bars"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="prog"><span class="pos">1:23</span><div class="track" role="slider" tabindex="0" aria-label="Song position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38"><i></i></div><span class="rem">-2:11</span></div>
+          <div class="ctrl"><button type="button" class="prev" aria-label="Previous track">◀◀</button><button type="button" class="pp" aria-label="Pause">❚❚</button><button type="button" class="next" aria-label="Next track">▶▶</button></div>
+        </div>
+        <form class="pane claude ask-form">
+          <div class="ask"><span class="claude-c">✦</span><input type="text" maxlength="60" aria-label="Ask Claude" placeholder="Try it: ask Claude anything…"><button type="submit" class="send" aria-label="Send">↑</button></div>
+          <ul class="steps"></ul>
+        </form>
+      </div>
+    </div>
+    <p class="note">Hover or tap, then try the controls</p>
+  </div>
+</div></section>
+
+<!-- Every screen -->
+<section class="feature alt" id="screens"><div class="wrap">
+  <div class="copy reveal">
+    <p class="eyebrow">Every screen</p>
+    <h2>One on every display.</h2>
+    <p>Each screen gets its own. On displays without a notch it stays out of sight until something is playing.</p>
+  </div>
+  <div class="monitors reveal" id="monitors">
+    <div class="mon"><div class="island static live tiny" data-mon><div class="i-live"><span class="art sm"></span><span class="bars"><i></i><i></i><i></i><i></i></span></div></div></div>
+    <div class="mon big"><div class="island static live tiny" data-mon><div class="i-live"><span class="art sm"></span><span class="bars"><i></i><i></i><i></i><i></i></span></div></div></div>
+    <div class="mon"><div class="island static live tiny" data-mon><div class="i-live"><span class="art sm"></span><span class="bars"><i></i><i></i><i></i><i></i></span></div></div></div>
+  </div>
+  <p class="mon-ctl"><button type="button" class="ghost-btn" id="mon-toggle" aria-pressed="false">Pause the music</button></p>
+</div></section>
+
+<!-- Claude -->
+<section class="feature" id="claude"><div class="wrap">
+  <div class="copy reveal">
+    <p class="eyebrow claude-c">Claude</p>
+    <h2>Ask. Watch it happen.</h2>
+    <p>Type what you want in plain words. Claude clicks, types and opens apps for you, with a cursor you can see the whole time. Runs on your own Claude plan.</p>
+  </div>
+  <div class="stage reveal">
+    <div class="island static open claude-card">
+      <div class="tabs"><b>⌂</b><b class="on">✦</b></div>
+      <form class="ask-form" id="claude-form"><div class="ask"><span class="claude-c">✦</span><input type="text" id="ask-input" maxlength="60" aria-label="Ask Claude" value="open Calculator and type 2+2"><button type="submit" class="send" aria-label="Send">↑</button></div>
+      <ul class="steps" id="steps"><li class="in">Opening Calculator</li><li class="in">Typing “2+2=”</li><li class="in cur">Done. The answer is 4.</li></ul></form>
+    </div>
+    <div class="ccursor" id="ccursor"><svg viewBox="0 0 24 24"><path d="M5 2v18l5-5 3.5 7 3-1.5L13 13.5h7z" fill="#d97757" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Claude</span></div>
+  </div>
+</div></section>
+
+<!-- Small grid -->
+<section class="grid reveal"><div class="wrap">
+  <div><h3>Clock and date</h3><p class="big-num" id="live-time">9:41</p><p>Hover with nothing playing to see the time.</p></div>
+  <div><h3>Battery</h3><p class="big-num" id="live-batt" hidden></p><p>Charge level, always in reach.</p></div>
+  <div><h3>Native</h3><p>Built in SwiftUI. Smooth, light, Mac-only.</p></div>
+</div></section>
+
+<!-- Buy -->
+<section class="buy" id="buy"><div class="wrap">
+  <img class="buy-icon reveal" src="icon.svg" alt="" width="120" height="120">
+  <h2 class="buy-title reveal">Pick your <span data-name>Notch</span>.</h2>
+  <div class="plans reveal">
+    <div class="card plan">
+      <h3><span data-name>Notch</span></h3>
+      <p class="price"><span data-price="once">$5</span></p>
+      <p class="terms">This version, yours forever. No updates.</p>
+      <a class="pill-btn ghost" data-buy="once" href="#buy">Buy <span data-name>Notch</span></a>
+    </div>
+    <div class="card plan best">
+      <h3><span data-name>Notch</span> + Updates</h3>
+      <p class="price"><span data-price="updates">$14.99</span></p>
+      <p class="terms">This version and every future update.</p>
+      <a class="pill-btn" data-buy="updates" href="#buy">Buy with updates</a>
+    </div>
+  </div>
+  <p class="req reveal">Both are one-time purchases. macOS 14 Sonoma or later · Apple silicon · works with or without a notch. The Claude feature needs your own Claude plan and Claude Code.</p>
+</div></section>
+
+<!-- Updates -->
+<section class="faq updates" id="updates"><div class="wrap">
+  <h2 class="reveal">Updates</h2>
+  <!-- Add a release: <article class="release reveal"><h3>Version 1.1</h3><p class="when">Month 2027</p><ul><li>What changed</li></ul></article> -->
+  <article class="release reveal"><h3>Version 1.0</h3><p class="when">Coming soon</p><ul><li>Music pill and player for Apple Music and Spotify</li><li>Claude in your notch</li><li>Clock, date and battery</li></ul></article>
+</div></section>
+
+<!-- FAQ -->
+<section class="faq" id="faq"><div class="wrap">
+  <h2 class="reveal">Questions</h2>
+  <details class="reveal"><summary>Do I need a Mac with a notch?</summary><p>No. On screens without one it stays hidden until music plays or you open it from the top edge.</p></details>
+  <details class="reveal"><summary>Which music apps work?</summary><p>Apple Music and Spotify.</p></details>
+  <details class="reveal"><summary>How does Claude control my Mac?</summary><p>It uses Claude Code with your own Claude subscription. macOS will ask you to allow Accessibility and Screen Recording. You can stop it at any time from the notch.</p></details>
+  <details class="reveal"><summary>What’s the difference between the two?</summary><p>Both get the same app today, paid once. <span data-name>Notch</span> at <span data-price="once">$5</span> is the current version, and it never updates. <span data-name>Notch</span> + Updates at <span data-price="updates">$14.99</span> also gets every future version, with new features and fixes.</p></details>
+  <details class="reveal"><summary>Why does it ask for Accessibility and Screen Recording?</summary><p>Only the Claude feature needs them. Screen Recording lets Claude see the screen it is working on, and Accessibility lets it click and type for you. Music, the player, the clock and battery work without either.</p></details>
+  <details class="reveal"><summary>What do I need?</summary><p>A Mac with Apple silicon running macOS 14 Sonoma or later. A notch is optional. For Claude, you need a Claude plan and Claude Code installed and signed in.</p></details>
+  <details class="reveal"><summary>How do I get help?</summary><p>Email <a class="mail" data-mail href="mailto:support@example.com">support@example.com</a>.</p></details>
+  <details class="reveal"><summary>Is this made by Apple?</summary><p>No. <span data-name>Notch</span> is an independent app, not affiliated with Apple or Anthropic.</p></details>
+</div></section>
+
+</main>
+
+<footer>
+  <nav class="legal-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a data-mail href="mailto:support@example.com">Support</a></nav>
+  <p>© 2026 <span data-name>Notch</span>. Not affiliated with Apple Inc. or Anthropic. Mac and macOS are trademarks of Apple Inc. Claude is a trademark of Anthropic.</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
