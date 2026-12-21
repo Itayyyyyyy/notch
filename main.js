@@ -22,6 +22,10 @@ if (Object.values(CONFIG.plans).some(p => p.buyUrl.includes("gumroad.com"))) doc
 document.querySelectorAll("[data-mail]").forEach(e => { e.href = "mailto:" + CONFIG.supportEmail; if (e.classList.contains("mail")) e.textContent = CONFIG.supportEmail; });
 document.title = CONFIG.name + " for Mac";
 
+// Count one visit: not reloads, not moving between our own pages, not local testing.
+if (location.hostname === "getnotch.pages.dev" && !document.referrer.startsWith(location.origin) && performance.getEntriesByType("navigation")[0]?.type === "navigate")
+  fetch("/api/stats", { method: "POST" }).catch(() => {});
+
 // Icons drawn as SVG so they stay crisp at any scale.
 const ICON = {
   "⌂": '<svg viewBox="0 0 16 16"><path d="M8 1.5 1 7.6l1 1.1 1-.9V14h4v-4h2v4h4V7.8l1 .9 1-1.1z"/></svg>',

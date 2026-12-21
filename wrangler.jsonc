@@ -1,11 +1,6 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "website",
+  "name": "getnotch",
+  "pages_build_output_dir": ".",
   "compatibility_date": "2026-12-16",
-  "observability": {
-    "enabled": true
-  },
-  "assets": {
-    "directory": "."
-  }
+  "d1_databases": [{ "binding": "DB", "database_name": "notch-site", "database_id": "683d0ec3-de84-42bf-934c-5ea26baae3d5" }]
 }
