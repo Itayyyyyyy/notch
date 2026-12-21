@@ -3,8 +3,8 @@ const CONFIG = {
   name: "Notch",
   // Two plans, each with its own checkout link (Gumroad).
   plans: {
-    once: { price: "$5", buyUrl: "" },        // TODO: Gumroad product link (https://….gumroad.com/l/…), this version only
-    updates: { price: "$14.99", buyUrl: "" }, // TODO: Gumroad product link, with all future updates
+    once: { price: "$5", buyUrl: "https://itayverse766.gumroad.com/l/qpqxnv?variant=Notch&wanted=true" },
+    updates: { price: "$14.99", buyUrl: "https://itayverse766.gumroad.com/l/qpqxnv?variant=Notch%20%2B%20Updates&wanted=true" },
   },
   supportEmail: "itay56731@gmail.com", 
 };
