@@ -25,6 +25,9 @@ document.title = CONFIG.name + " for Mac";
 // Count one visit: not reloads, not moving between our own pages, not local testing.
 if (location.hostname === "getnotch.pages.dev" && !document.referrer.startsWith(location.origin) && performance.getEntriesByType("navigation")[0]?.type === "navigate")
   fetch("/api/stats", { method: "POST" }).catch(() => {});
+document.querySelectorAll("a[download]").forEach(e => e.addEventListener("click", () => {
+  if (location.hostname === "getnotch.pages.dev") fetch("/api/stats?download", { method: "POST", keepalive: true }).catch(() => {});
+}));
 
 // Icons drawn as SVG so they stay crisp at any scale.
 const ICON = {

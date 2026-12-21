@@ -1,11 +1,15 @@
-// One number: how many visits the site has had. Nothing about the visitor is stored.
-// shortcut: anyone can POST to raise it; add a rate limit if the number ever looks wrong.
-const json = total => Response.json({ total }, { headers: { "Cache-Control": "no-store" } });
+// Two totals: site visits and trial downloads. Nothing about the visitor is stored.
+// shortcut: anyone can POST to raise them; add a rate limit if the numbers ever look wrong.
+const json = data => Response.json(data, { headers: { "Cache-Control": "no-store" } });
 
 export async function onRequestGet({ env }) {
-  return json((await env.DB.prepare("SELECT n FROM counts WHERE name = 'visits'").first("n")) ?? 0);
+  const { results } = await env.DB.prepare("SELECT name, n FROM counts").all();
+  const n = Object.fromEntries(results.map(r => [r.name, r.n]));
+  return json({ total: n.visits ?? 0, downloads: n.downloads ?? 0 });
 }
 
-export async function onRequestPost({ env }) {
-  return json(await env.DB.prepare("INSERT INTO counts VALUES ('visits', 1) ON CONFLICT(name) DO UPDATE SET n = n + 1 RETURNING n").first("n"));
+export async function onRequestPost({ env, request }) {
+  const name = new URL(request.url).searchParams.has("download") ? "downloads" : "visits";
+  await env.DB.prepare("INSERT INTO counts VALUES (?, 1) ON CONFLICT(name) DO UPDATE SET n = n + 1").bind(name).run();
+  return json({ ok: true });
 }
