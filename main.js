@@ -1,10 +1,10 @@
-// Edit these to rename, reprice or point Buy at Paddle / Lemon Squeezy.
+// Edit these to rename, reprice or point Buy at your Gumroad products.
 const CONFIG = {
   name: "Notch",
-  // Two plans, each with its own checkout link (Paddle or Lemon Squeezy).
+  // Two plans, each with its own checkout link (Gumroad).
   plans: {
-    once: { price: "$5", buyUrl: "" },        // TODO: Lemon Squeezy checkout link (https://….lemonsqueezy.com/buy/…), this version only
-    updates: { price: "$14.99", buyUrl: "" }, // TODO: Lemon Squeezy checkout link, with all future updates
+    once: { price: "$5", buyUrl: "" },        // TODO: Gumroad product link (https://….gumroad.com/l/…), this version only
+    updates: { price: "$14.99", buyUrl: "" }, // TODO: Gumroad product link, with all future updates
   },
   supportEmail: "itay56731@gmail.com", 
 };
@@ -12,14 +12,13 @@ const CONFIG = {
 document.documentElement.classList.add("js");
 document.querySelectorAll("[data-name]").forEach(e => (e.textContent = CONFIG.name));
 document.querySelectorAll("[data-price]").forEach(e => (e.textContent = CONFIG.plans[e.dataset.price].price));
-// Lemon Squeezy checkout links open as an in-page overlay; until a plan has a real link its button says "Coming soon".
+// Gumroad links open as an in-page checkout overlay (gumroad.js); until a plan has a real link its button says "Coming soon".
 document.querySelectorAll("[data-buy]").forEach(e => {
   const url = CONFIG.plans[e.dataset.buy].buyUrl;
   if (!url.startsWith("https://")) { e.textContent = "Coming soon"; e.removeAttribute("href"); e.setAttribute("aria-disabled", "true"); e.classList.add("soon"); return; }
   e.href = url;
-  if (url.includes("lemonsqueezy.com")) e.classList.add("lemonsqueezy-button");
 });
-if (Object.values(CONFIG.plans).some(p => p.buyUrl.includes("lemonsqueezy.com"))) document.head.append(Object.assign(document.createElement("script"), { src: "https://app.lemonsqueezy.com/js/lemon.js", defer: true }));
+if (Object.values(CONFIG.plans).some(p => p.buyUrl.includes("gumroad.com"))) document.head.append(Object.assign(document.createElement("script"), { src: "https://gumroad.com/js/gumroad.js", defer: true }));
 document.querySelectorAll("[data-mail]").forEach(e => { e.href = "mailto:" + CONFIG.supportEmail; if (e.classList.contains("mail")) e.textContent = CONFIG.supportEmail; });
 document.title = CONFIG.name + " for Mac";
 
