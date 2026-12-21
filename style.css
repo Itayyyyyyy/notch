@@ -256,9 +256,9 @@ details a, .legal a { color: #2997ff; }
 .pill-btn.soon { opacity: .55; pointer-events: none; }
 .buy .trial { margin-top: 26px; }
 /* First-open note next to downloads (remove with the notarized build) */
-.first-open { margin: 14px auto 0; max-width: 420px; font-size: 13px; color: var(--grey); text-align: center; }
-.first-open summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
-.first-open summary::-webkit-details-marker { display: none; }
-.first-open summary::after { content: "›"; transition: transform .2s; }
+details.first-open { border: 0; margin: 10px auto 0; max-width: 400px; text-align: center; }
+.first-open summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px; font-size: 14px; font-weight: 400; color: var(--grey); }
+.first-open summary:hover { color: #f5f5f7; }
+.first-open summary::after { content: "›"; position: static; transform: none; font-size: 16px; font-weight: 400; transition: transform .2s; }
 .first-open[open] summary::after { transform: rotate(90deg); }
-.first-open p { margin-top: 2px; line-height: 1.45; }
+.first-open p { font-size: 13px; line-height: 1.5; padding: 0 0 8px; margin: 0; }
